@@ -5,8 +5,8 @@
   "langs": [
     {
       "name": "JavaScript",
-      "score": 15425.889731227824,
-      "repos": 27
+      "score": 15777.378869761607,
+      "repos": 28
     },
     {
       "name": "TypeScript",
@@ -15,13 +15,13 @@
     },
     {
       "name": "HTML",
-      "score": 3963.9162453311246,
-      "repos": 26
+      "score": 4044.990234846062,
+      "repos": 27
     },
     {
       "name": "Python",
-      "score": 2773.451279543234,
-      "repos": 8
+      "score": 2949.563018482568,
+      "repos": 9
     },
     {
       "name": "Dart",

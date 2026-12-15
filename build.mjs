@@ -470,8 +470,14 @@ function toolbox(th) {
 // ---------- 7. contributions: my real calendar, a snake eats the busy days ----------
 // The snake walks the grid column by column at a steady medium pace. Each day it eats
 // scores its activity level (1-4 points: busier days are worth more) and makes it longer.
+// Graph only: Carbon Orange on the neutral greys, matching About (no electric blue).
+const CONTRIB_THEMES = {
+  dark: { ...THEMES.dark, accent: '#ff832b', levels: ['#262626', '#5e2900', '#8a3800', '#eb6200', '#ffb784'], snake: '#f4f4f4', snakeBody: '#c6c6c6' },
+  light: { ...THEMES.light, accent: '#ba4e00', levels: ['#f4f4f4', '#ffd9be', '#ffb784', '#eb6200', '#8a3800'], snake: '#161616', snakeBody: '#525252' },
+};
+const fmtDay = (d) => new Date(d + 'T00:00:00Z').toLocaleString('en', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 function contributions(cal, th) {
-  const c = THEMES[th], W = 1200, cell = 16, g = 4, X0 = 70, Y0 = 104;
+  const c = CONTRIB_THEMES[th], W = 1200, cell = 16, g = 4, X0 = 70, Y0 = 104;
   const weeks = cal.weeks, H = Y0 + 7 * (cell + g) + 64;
   const counts = weeks.flatMap((w) => w.contributionDays.map((d) => d.contributionCount)).filter((v) => v > 0).sort((a, b) => a - b);
   const q = (f) => counts[Math.floor(f * (counts.length - 1))] ?? 1;
@@ -487,7 +493,7 @@ function contributions(cal, th) {
   // what gets eaten, when, and the running score
   const meals = [];
   let score = 0;
-  order.forEach(([, , d], i) => { const lv = level(d.contributionCount); if (lv) { score += lv; meals.push({ i, t: i * STEP, lv, score }); } });
+  order.forEach(([, , d], i) => { const lv = level(d.contributionCount); if (lv) { score += lv; meals.push({ i, t: i * STEP, lv, score, d }); } });
   const MAXLEN = 16, START = 3, per = Math.max(1, score / (MAXLEN - START));
   const lenAt = (s) => Math.min(MAXLEN, START + Math.floor(s / per));
 
@@ -516,7 +522,7 @@ function contributions(cal, th) {
     const end = k + 1 < meals.length ? meals[k + 1].t : DUR - 1;
     return `<g opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0;${kt(m.t)};${kt(end)}" dur="${DUR.toFixed(2)}s" calcMode="discrete" repeatCount="indefinite"/>
       <text x="${W - 40}" y="44" font-family="${MONO}" font-size="22" font-weight="700" fill="${c.accent}" text-anchor="end">${String(m.score).padStart(4, '0')}</text>
-      <text x="${W - 40}" y="68" font-family="${MONO}" font-size="12" fill="${c.muted}" text-anchor="end">LENGTH ${lenAt(m.score)}${m.lv === 4 ? ' · +4 BIG DAY' : ''}</text></g>`;
+      <text x="${W - 40}" y="68" font-family="${MONO}" font-size="12" fill="${c.muted}" text-anchor="end">${fmtDay(m.d.date).toUpperCase()} · ${m.d.contributionCount} CONTRIB · +${m.lv}${m.lv === 4 ? ' BIG DAY' : ''} · LENGTH ${lenAt(m.score)}</text></g>`;
   }).join('');
   const board0 = `<g><animate attributeName="opacity" values="1;0;1" keyTimes="0;${kt(meals[0]?.t ?? 0)};${kt(DUR - 1)}" dur="${DUR.toFixed(2)}s" calcMode="discrete" repeatCount="indefinite"/>
     <text x="${W - 40}" y="44" font-family="${MONO}" font-size="22" font-weight="700" fill="${c.accent}" text-anchor="end">0000</text>
@@ -538,6 +544,28 @@ function contributions(cal, th) {
   <text x="70" y="${H - 27}" font-family="${MONO}" font-size="13" fill="${c.muted}">live from GitHub · refreshed daily</text>
   <text x="${W - 222}" y="${H - 27}" font-family="${MONO}" font-size="13" fill="${c.muted}" text-anchor="end">Less</text>${legend}<text x="${W - 92}" y="${H - 27}" font-family="${MONO}" font-size="13" fill="${c.muted}">More</text>`;
   return svg(W, H, `${cal.totalContributions} contributions on GitHub in the last year. A snake eats the busy days and grows as it scores.`, '', body, c.bg);
+}
+
+// ---------- 7b. hover graph: one small image per week, its link title lists every day ----------
+// GitHub strips image maps and runs README SVGs with pointer events off, but it keeps
+// the title on a link, so each week column is a linked image with a native tooltip.
+// Colours read on both GitHub themes, so one set of files serves dark and light.
+const WEEK_LEVELS = ['#8d8d8d', '#ffb784', '#ff832b', '#eb6200', '#ba4e00'];
+function weekStrip(cal) {
+  const counts = cal.weeks.flatMap((w) => w.contributionDays.map((d) => d.contributionCount)).filter((v) => v > 0).sort((a, b) => a - b);
+  const q = (f) => counts[Math.floor(f * (counts.length - 1))] ?? 1, cuts = [q(0.25), q(0.5), q(0.75)];
+  const level = (v) => (v === 0 ? 0 : v <= cuts[0] ? 1 : v <= cuts[1] ? 2 : v <= cuts[2] ? 3 : 4);
+  const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  mkdirSync(new URL('./assets/weeks/', import.meta.url), { recursive: true });
+  WEEK_LEVELS.forEach((f, k) => writeFileSync(new URL(`./assets/weeks/l${k}.svg`, import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 13 13"><rect x="1" y="1" width="11" height="11" rx="2" fill="${f}"${k ? '' : ' fill-opacity=".3"'}/></svg>`));
+  return cal.weeks.map((w, wi) => {
+    const days = w.contributionDays, total = days.reduce((s, d) => s + d.contributionCount, 0);
+    const cells = days.map((d) => { const lv = level(d.contributionCount); return `<rect x="1" y="${d.weekday * 13 + 1}" width="11" height="11" rx="2" fill="${WEEK_LEVELS[lv]}"${lv ? '' : ' fill-opacity=".3"'}/>`; }).join('');
+    writeFileSync(new URL(`./assets/weeks/w${String(wi).padStart(2, '0')}.svg`, import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="91" viewBox="0 0 13 91">${cells}</svg>`);
+    const first = days[0].date, last = days[days.length - 1].date;
+    const title = `${fmtDay(first)} to ${fmtDay(last)}: ${total} contribution${total === 1 ? '' : 's'}&#10;` + days.map((d) => `${DAYS[d.weekday]} ${fmtDay(d.date)}: ${d.contributionCount}`).join('&#10;');
+    return `<a href="https://github.com/${P.user}?tab=overview&amp;from=${first}&amp;to=${last}" title="${title}"><img src="assets/weeks/w${String(wi).padStart(2, '0')}.svg" width="13" height="91" alt="Week of ${fmtDay(first)}: ${total} contributions"></a>`;
+  }).join('');
 }
 
 // ---------- write files ----------
@@ -621,7 +649,14 @@ ${list.map(([a, b, s]) => `| **${a}** | ${b} | ${s} |`).join('\n')}
 
 ### Contributions, eaten
 <p>${pic('contrib', 'My GitHub contribution graph for the last year; a small snake eats the busy days.')}</p>
-
+${CAL ? `
+<details>
+<summary><b>Hover any week to see each day's count</b> &nbsp;·&nbsp; click one to open that week's activity</summary>
+<br>
+<p>${weekStrip(CAL)}</p>
+<sub>Less ${[0, 1, 2, 3, 4].map((k) => `<img src="assets/weeks/l${k}.svg" width="13" height="13" alt="">`).join('')} More &nbsp;·&nbsp; same scale as the graph above</sub>
+</details>
+` : ''}
 <p>${contact ? contact + ' &nbsp;&nbsp; ' : ''}<a href="https://github.com/${P.user}">${pic('hello', 'Say hello', 'height="56"')}</a></p>
 `;
 writeFileSync(new URL('./README.md', import.meta.url), readme);
