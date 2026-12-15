@@ -1,6 +1,6 @@
 // Builds every animated SVG and README.md from profile.json.
 // Run: node build.mjs   (no dependencies)
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node:fs';
 import { execSync } from 'node:child_process';
 import { sprite, SPRITE } from './sprite.mjs';
 import { mock } from './mocks.mjs';
@@ -556,15 +556,21 @@ function weekStrip(cal) {
   const q = (f) => counts[Math.floor(f * (counts.length - 1))] ?? 1, cuts = [q(0.25), q(0.5), q(0.75)];
   const level = (v) => (v === 0 ? 0 : v <= cuts[0] ? 1 : v <= cuts[1] ? 2 : v <= cuts[2] ? 3 : 4);
   const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  // start clean so week files from older runs do not pile up in the repo
+  rmSync(new URL('./assets/weeks/', import.meta.url), { recursive: true, force: true });
   mkdirSync(new URL('./assets/weeks/', import.meta.url), { recursive: true });
+  const made = new Set();
   WEEK_LEVELS.forEach((f, k) => writeFileSync(new URL(`./assets/weeks/l${k}.svg`, import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 13 13"><rect x="1" y="1" width="11" height="11" rx="2" fill="${f}"${k ? '' : ' fill-opacity=".3"'}/></svg>`));
   return cal.weeks.map((w, wi) => {
     const days = w.contributionDays, total = days.reduce((s, d) => s + d.contributionCount, 0);
     const cells = days.map((d) => { const lv = level(d.contributionCount); return `<rect x="1" y="${d.weekday * 13 + 1}" width="11" height="11" rx="2" fill="${WEEK_LEVELS[lv]}"${lv ? '' : ' fill-opacity=".3"'}/>`; }).join('');
-    writeFileSync(new URL(`./assets/weeks/w${String(wi).padStart(2, '0')}.svg`, import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="91" viewBox="0 0 13 91">${cells}</svg>`);
+    // name the file by its pattern (weekday + level per day) so identical weeks share one image
+    const key = days.map((d) => `${d.weekday}${level(d.contributionCount)}`).join('');
+    const file = `weeks/${key}.svg`;
+    if (!made.has(file)) { made.add(file); writeFileSync(new URL(`./assets/${file}`, import.meta.url), `<svg xmlns="http://www.w3.org/2000/svg" width="13" height="91" viewBox="0 0 13 91">${cells}</svg>`); }
     const first = days[0].date, last = days[days.length - 1].date;
     const title = `${fmtDay(first)} to ${fmtDay(last)}: ${total} contribution${total === 1 ? '' : 's'}&#10;` + days.map((d) => `${DAYS[d.weekday]} ${fmtDay(d.date)}: ${d.contributionCount}`).join('&#10;');
-    return `<a href="https://github.com/${P.user}?tab=overview&amp;from=${first}&amp;to=${last}" title="${title}"><img src="assets/weeks/w${String(wi).padStart(2, '0')}.svg" width="13" height="91" alt="Week of ${fmtDay(first)}: ${total} contributions"></a>`;
+    return `<a href="https://github.com/${P.user}?tab=overview&amp;from=${first}&amp;to=${last}" title="${title}"><img src="${RAW}${file}" width="13" height="91" alt="Week of ${fmtDay(first)}: ${total} contributions"></a>`;
   }).join('');
 }
 
@@ -586,8 +592,11 @@ for (const th of ['dark', 'light']) {
 P.projects.forEach((p, i) => put(`project-${i + 1}`, bigCard(p, i)));
 
 // ---------- README ----------
+// README images point straight at raw.githubusercontent.com: relative paths make GitHub
+// answer each one with a 302 redirect to that host first (about 0.3 s per image).
+const RAW = `https://raw.githubusercontent.com/${P.user}/${P.user}/main/assets/`;
 const pic = (name, alt, extra = 'width="100%"') =>
-  `<picture><source media="(prefers-color-scheme: dark)" srcset="assets/${name}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/${name}-light.svg"><img src="assets/${name}-dark.svg" ${extra} alt="${esc(alt)}"></picture>`;
+  `<picture><source media="(prefers-color-scheme: dark)" srcset="${RAW}${name}-dark.svg"><source media="(prefers-color-scheme: light)" srcset="${RAW}${name}-light.svg"><img src="${RAW}${name}-dark.svg" ${extra} alt="${esc(alt)}"></picture>`;
 const L = P.links;
 const contact = [
   L.linkedin && `<a href="${L.linkedin}">LinkedIn</a>`,
@@ -620,7 +629,7 @@ ${P.numbers.map(([v, l]) => `**${v}** ${l}`).join(' · ')}
 
 ### The work
 
-${P.projects.map((p, i) => `<a href="${p.href}"><img src="assets/project-${i + 1}.svg" width="100%" alt="${esc(`${p.name}, ${p.kind}. ${p.desc}`)}"></a>`).join('\n')}
+${P.projects.map((p, i) => `<a href="${p.href}"><img src="${RAW}project-${i + 1}.svg" width="100%" alt="${esc(`${p.name}, ${p.kind}. ${p.desc}`)}"></a>`).join('\n')}
 
 <details>
 <summary>The work as plain text</summary>
@@ -654,7 +663,7 @@ ${CAL ? `
 <summary><b>Hover any week to see each day's count</b> &nbsp;·&nbsp; click one to open that week's activity</summary>
 <br>
 <p>${weekStrip(CAL)}</p>
-<sub>Less ${[0, 1, 2, 3, 4].map((k) => `<img src="assets/weeks/l${k}.svg" width="13" height="13" alt="">`).join('')} More &nbsp;·&nbsp; same scale as the graph above</sub>
+<sub>Less ${[0, 1, 2, 3, 4].map((k) => `<img src="${RAW}weeks/l${k}.svg" width="13" height="13" alt="">`).join('')} More &nbsp;·&nbsp; same scale as the graph above</sub>
 </details>
 ` : ''}
 <p>${contact ? contact + ' &nbsp;&nbsp; ' : ''}<a href="https://github.com/${P.user}">${pic('hello', 'Say hello', 'height="56"')}</a></p>

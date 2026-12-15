@@ -5,7 +5,7 @@
   body.light{background:#fff;color:#1f2328}
   .wrap{max-width:830px;margin:24px auto;border:1px solid #30363d;border-radius:6px;padding:24px}
   img{max-width:100%;display:block;margin-bottom:8px} p{margin:0 0 8px}
-  a img{display:inline-block} h3{border-bottom:1px solid #30363d;padding-bottom:6px}
+  a img,sub img{display:inline-block;margin:0} h3{border-bottom:1px solid #30363d;padding-bottom:6px}
   button{position:fixed;top:12px;right:12px}
 </style></head>
 <body>
@@ -16,6 +16,8 @@
 let md='';
 async function render(){
   md = md || await (await fetch('README.md')).text();
+  // the README links images on raw.githubusercontent.com; preview the local copies instead
+  md = md.replace(/https:\/\/raw\.githubusercontent\.com\/[^/]+\/[^/]+\/main\/assets\//g, 'assets/');
   const light=document.body.classList.contains('light');
   let h=md.replace(/<!--[\s\S]*?-->/g,'')
     .replace(/^### (.*)$/gm,'<h3>$1</h3>')
