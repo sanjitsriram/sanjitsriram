@@ -1,0 +1,28 @@
+# Rebuilds the README pictures every day so the contribution graph stays current.
+# build.mjs reads the calendar through GitHub's GraphQL API with the job's own token.
+name: refresh
+on:
+  schedule: [{ cron: "30 0 * * *" }]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node build.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # optional: a read-only token that can see private repos, so repo and language counts include them
+          PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets README.md src/stats.json
+          git diff --cached --quiet || (git commit -m "Refresh live stats" && git push)

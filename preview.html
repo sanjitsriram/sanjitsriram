@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>README preview</title>
+<style>
+  body{margin:0;background:#0d1117;color:#e6edf3;font:16px/1.5 -apple-system,'Segoe UI',sans-serif}
+  body.light{background:#fff;color:#1f2328}
+  .wrap{max-width:830px;margin:24px auto;border:1px solid #30363d;border-radius:6px;padding:24px}
+  img{max-width:100%;display:block;margin-bottom:8px} p{margin:0 0 8px}
+  a img{display:inline-block} h3{border-bottom:1px solid #30363d;padding-bottom:6px}
+  button{position:fixed;top:12px;right:12px}
+</style></head>
+<body>
+<button onclick="document.body.classList.toggle('light');render()">toggle theme</button>
+<div class="wrap" id="out">loading…</div>
+<script>
+// Renders README.md roughly like GitHub: HTML passes through, a few markdown bits converted.
+let md='';
+async function render(){
+  md = md || await (await fetch('README.md')).text();
+  const light=document.body.classList.contains('light');
+  let h=md.replace(/<!--[\s\S]*?-->/g,'')
+    .replace(/^### (.*)$/gm,'<h3>$1</h3>')
+    .replace(/\*\*\[(.+?)\]\((.+?)\)\*\*/g,'<b><a href="$2">$1</a></b>')
+    .replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/_(\w[^_]+)_/g,'<i>$1</i>')
+    .replace(/^- (.*)$/gm,'• $1<br>').replace(/  \n/g,'<br>');
+  // emulate GitHub picking the <source> by GitHub theme
+  const el=document.getElementById('out'); el.innerHTML=h;
+  el.querySelectorAll('picture').forEach(p=>{
+    const s=p.querySelector(`source[media*="${light?'light':'dark'}"]`); const img=p.querySelector('img');
+    if(s){img.src=s.getAttribute('srcset')} else if(!light){} p.querySelectorAll('source').forEach(x=>x.remove());
+  });
+}
+render();
+</script></body></html>

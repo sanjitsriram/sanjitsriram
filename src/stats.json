@@ -1,0 +1,39 @@
+{
+  "repos": 41,
+  "private": 32,
+  "stars": 1,
+  "langs": [
+    {
+      "name": "JavaScript",
+      "score": 15425.889731227824,
+      "repos": 27
+    },
+    {
+      "name": "TypeScript",
+      "score": 8292.416415014384,
+      "repos": 15
+    },
+    {
+      "name": "HTML",
+      "score": 3963.9162453311246,
+      "repos": 26
+    },
+    {
+      "name": "Python",
+      "score": 2773.451279543234,
+      "repos": 8
+    },
+    {
+      "name": "Dart",
+      "score": 2313.1420189862965,
+      "repos": 3
+    },
+    {
+      "name": "CSS",
+      "score": 1689.171394500866,
+      "repos": 20
+    }
+  ],
+  "privateSeen": true,
+  "at": "2026-12-15"
+}

@@ -1,0 +1,478 @@
+{
+  "user": "sanjitsriram",
+  "first": "Sanjit",
+  "last": "Sriram",
+  "tagline": "AI & Data Science · Flutter · MERN · Agents",
+  "pitch": "Final-year AI & DS student. I build the software a business runs on.",
+  "whoami": [
+    [
+      "studying",
+      "AI & Data Science, final year"
+    ],
+    [
+      "role",
+      "full-stack, mobile & AI agent developer"
+    ],
+    [
+      "builds",
+      "POS, hospital, campus and office systems"
+    ],
+    [
+      "agents",
+      "n8n, LLM agents, WhatsApp automation, OCR"
+    ]
+  ],
+  "stack": [
+    "flutter",
+    "dart",
+    "python",
+    "fastapi",
+    "typescript",
+    "react",
+    "next.js",
+    "node",
+    "mongodb",
+    "n8n"
+  ],
+  "log": [
+    [
+      "a1f3c2e",
+      "movi-pos: enterprise floor plan, 180 tables"
+    ],
+    [
+      "7d09b41",
+      "orchestrate: budget agent for 30 campaigns"
+    ],
+    [
+      "c4e8a90",
+      "evidence-ocr: handwriting, read with proof"
+    ]
+  ],
+  "about": {
+    "headline": [
+      "I build software",
+      "businesses run on."
+    ],
+    "body": [
+      "I'm a final-year AI & Data Science student who ships.",
+      "Restaurants bill on my POS, hospitals run their OPD on",
+      "it, colleges and offices manage people on it. I build",
+      "AI agents too: n8n workflows, LLM agents that decide,",
+      "and OCR that reads what people write by hand."
+    ],
+    "bubble": "30+ projects. Most of them in daily use."
+  },
+  "numbers": [
+    [
+      "30+",
+      "projects built"
+    ],
+    [
+      "40",
+      "GitHub repos"
+    ],
+    [
+      "3",
+      "hackathons in 2026"
+    ],
+    [
+      "5",
+      "business systems"
+    ]
+  ],
+  "journey": [
+    [
+      "2024",
+      "First client: V Novelties, a website for a vendor and supplier. Also my first Java and Node projects."
+    ],
+    [
+      "2025",
+      "Flutter apps, MERN backends and dashboards. Started self-hosting n8n and writing Python AI scripts."
+    ],
+    [
+      "2026",
+      "Three hackathons: Cloudinary AI (InvariantLens), HACKNEX (EvidenceOCR), HackerRank Orchestrate."
+    ],
+    [
+      "Now",
+      "Production systems: restaurant POS, hospital, campus and office management, WhatsApp operations."
+    ]
+  ],
+  "projects": [
+    {
+      "name": "Movi POS",
+      "kind": "Restaurant POS",
+      "mock": "pos",
+      "url": "pos / floor",
+      "desc": "Multi-outlet restaurant POS: billing, KOT, tables, menu, inventory, reports and an audit log.",
+      "stack": [
+        "next.js",
+        "mongodb",
+        "tailwind",
+        "playwright"
+      ],
+      "status": "in production",
+      "pal": {
+        "bg": "#f1ebdd",
+        "ink": "#16130f",
+        "sub": "#4b443a",
+        "win": "#ffffff",
+        "line": "#e4ddcf",
+        "muted": "#8a8173",
+        "accent": "#d9480f",
+        "accent2": "#2f6f4f"
+      },
+      "href": "https://github.com/sanjitsriram"
+    },
+    {
+      "name": "Hospital HMS",
+      "kind": "Hospital management",
+      "mock": "hms",
+      "url": "hms / dashboard",
+      "desc": "Role-based hospital system for admins, doctors, pharmacists and labs, plus an OCR agent for reports.",
+      "stack": [
+        "react",
+        "node",
+        "flutter",
+        "mongodb"
+      ],
+      "status": "web + mobile",
+      "pal": {
+        "bg": "#0f4c5c",
+        "ink": "#ffffff",
+        "sub": "#cfe7ea",
+        "win": "#0b3a46",
+        "line": "#1d6272",
+        "muted": "#8fb8c0",
+        "accent": "#7ee0c3",
+        "accent2": "#ffd166"
+      },
+      "href": "https://github.com/sanjitsriram"
+    },
+    {
+      "name": "MIT Connect",
+      "kind": "Campus management",
+      "mock": "campus",
+      "url": "campus / timetable",
+      "desc": "A role-based college portal: administration, faculty, student dashboards and fees in one place.",
+      "stack": [
+        "react",
+        "fastapi",
+        "mongodb",
+        "tailwind"
+      ],
+      "status": "college portal",
+      "pal": {
+        "bg": "#272a6b",
+        "ink": "#ffffff",
+        "sub": "#d4d6ff",
+        "win": "#1d2056",
+        "line": "#363a86",
+        "muted": "#9ea2e0",
+        "accent": "#ffd166",
+        "accent2": "#ff8fab"
+      },
+      "href": "https://github.com/sanjitsriram"
+    },
+    {
+      "name": "Office OMS",
+      "kind": "Office management",
+      "mock": "kanban",
+      "url": "oms / projects",
+      "desc": "One workspace for admin, HR, PMO, employees and interns: projects, tasks, attendance, leave and onboarding.",
+      "stack": [
+        "react",
+        "express",
+        "mongodb",
+        "jwt"
+      ],
+      "status": "enterprise",
+      "pal": {
+        "bg": "#f6d743",
+        "ink": "#171717",
+        "sub": "#3b3522",
+        "win": "#fffdf3",
+        "line": "#e9d98f",
+        "muted": "#7d7248",
+        "accent": "#171717",
+        "accent2": "#e4572e"
+      },
+      "href": "https://github.com/sanjitsriram"
+    },
+    {
+      "name": "WhatsApp Ops",
+      "kind": "WhatsApp automation",
+      "mock": "chat",
+      "url": "whatsapp / conversations",
+      "desc": "A WhatsApp Business dashboard: templates, delivery funnel and every customer reply, live.",
+      "stack": [
+        "next.js",
+        "meta cloud api",
+        "mongodb"
+      ],
+      "status": "live",
+      "pal": {
+        "bg": "#0b3d2e",
+        "ink": "#ffffff",
+        "sub": "#c7e6d8",
+        "win": "#0e2f25",
+        "line": "#1d5241",
+        "muted": "#8dbba9",
+        "accent": "#25d366",
+        "accent2": "#ff6b6b"
+      },
+      "href": "https://github.com/sanjitsriram"
+    },
+    {
+      "name": "n8n Agents",
+      "kind": "Automation",
+      "mock": "flow",
+      "url": "n8n / workflow",
+      "desc": "Self-hosted n8n with AI agents that connect webhooks, sheets and WhatsApp, so routine work runs on its own.",
+      "stack": [
+        "n8n",
+        "docker",
+        "llm agents"
+      ],
+      "status": "self-hosted",
+      "pal": {
+        "bg": "#2a1b3d",
+        "ink": "#ffffff",
+        "sub": "#ddd0f0",
+        "win": "#20152f",
+        "line": "#3d2a57",
+        "muted": "#a996c6",
+        "accent": "#ff6d5a",
+        "accent2": "#7cd4fd"
+      },
+      "href": "https://github.com/sanjitsriram"
+    },
+    {
+      "name": "EvidenceOCR",
+      "kind": "HACKNEX 2026",
+      "mock": "ocr",
+      "url": "evidence-ocr / review",
+      "desc": "Reads hard handwriting and ties every word to its pixels. Unsure? It says illegible, never guesses.",
+      "stack": [
+        "python",
+        "ocr",
+        "typescript",
+        "docker"
+      ],
+      "status": "hackathon",
+      "pal": {
+        "bg": "#efe7d6",
+        "ink": "#1b1714",
+        "sub": "#4a4037",
+        "win": "#fbf7ef",
+        "line": "#e0d6c2",
+        "muted": "#8b7f70",
+        "accent": "#b42318",
+        "accent2": "#1f5f8b"
+      },
+      "href": "https://github.com/sanjitsriram"
+    },
+    {
+      "name": "InvariantLens",
+      "kind": "Cloudinary AI Hackathon",
+      "mock": "lens",
+      "url": "invariantlens / run",
+      "desc": "Checks if shrinking an image changes what the AI sees, and finds the smallest safe width.",
+      "stack": [
+        "cloudinary ai",
+        "python",
+        "render"
+      ],
+      "status": "hackathon · with Ragav",
+      "pal": {
+        "bg": "#f7f5ff",
+        "ink": "#16112b",
+        "sub": "#463f66",
+        "win": "#ffffff",
+        "line": "#e6e1f7",
+        "muted": "#8d86ad",
+        "accent": "#6d28d9",
+        "accent2": "#f59e0b"
+      },
+      "href": "https://invariantlens-sprintx.onrender.com/"
+    },
+    {
+      "name": "Orchestrate",
+      "kind": "HackerRank · Dec 2026",
+      "mock": "bars",
+      "url": "orchestrate / budgets",
+      "desc": "An agent that decides where a marketing agency should spend what is left of 30 campaign budgets, with the evidence.",
+      "stack": [
+        "python",
+        "llm agents",
+        "a/b evidence"
+      ],
+      "status": "hackathon",
+      "pal": {
+        "bg": "#111827",
+        "ink": "#ffffff",
+        "sub": "#cbd5e1",
+        "win": "#0b1220",
+        "line": "#1f2a3d",
+        "muted": "#7f8ba0",
+        "accent": "#4ade80",
+        "accent2": "#60a5fa"
+      },
+      "href": "https://github.com/sanjitsriram"
+    },
+    {
+      "name": "Spazigo",
+      "kind": "Logistics",
+      "mock": "truck",
+      "url": "spazigo / dispatch",
+      "desc": "Truck capacity and logistics: fill empty space, manage dispatches and book cargo, web and app.",
+      "stack": [
+        "flutter",
+        "typescript",
+        "supabase"
+      ],
+      "status": "web + mobile",
+      "pal": {
+        "bg": "#e85d04",
+        "ink": "#ffffff",
+        "sub": "#ffe3cc",
+        "win": "#fff7f0",
+        "line": "#f4c7a3",
+        "muted": "#a8653a",
+        "accent": "#1d1d1d",
+        "accent2": "#ffb703"
+      },
+      "href": "https://github.com/sanjitsriram"
+    }
+  ],
+  "also": {
+    "Business systems": [
+      [
+        "Boxway ERP",
+        "clients, invoicing, payroll and expenses for creative studios",
+        "React · FastAPI"
+      ],
+      [
+        "Restaurant RMS",
+        "customer ordering app plus admin with KDS, tables and loyalty",
+        "React · FastAPI"
+      ],
+      [
+        "MoviCloud Spa",
+        "spa bookings, therapists, rooms and a 5-step booking flow",
+        "React · FastAPI"
+      ],
+      [
+        "Movi Lex",
+        "a web app for running a law firm",
+        "Next.js"
+      ],
+      [
+        "CampusHub",
+        "engineering college management for students, faculty and admins",
+        "React · Supabase"
+      ],
+      [
+        "HMS Pro",
+        "hospital dashboards for doctors",
+        "React"
+      ],
+      [
+        "Internship Feedback",
+        "two-way evaluation between students and companies, with PDF reports",
+        "React · FastAPI"
+      ],
+      [
+        "IWS Workspace",
+        "admin UI, Flask API and a mobile app, with RBAC tests in CI",
+        "React · Flask"
+      ],
+      [
+        "ParkRail",
+        "reserve railway junction parking with live slots and a QR pass",
+        "TypeScript"
+      ]
+    ],
+    "AI and automation": [
+      [
+        "HMS OCR Agent",
+        "lab reports and prescriptions to structured JSON, fully offline",
+        "FastAPI · EasyOCR"
+      ],
+      [
+        "IntelliFresh",
+        "fruit freshness from images and sensor readings",
+        "Python · ML"
+      ],
+      [
+        "MedVoice AI",
+        "speech to a medical summary with urgency hints",
+        "Python"
+      ],
+      [
+        "Voice Cursor",
+        "move the cursor, open apps and type by voice",
+        "Python"
+      ],
+      [
+        "IMDb Scraper",
+        "collects movie data",
+        "Python"
+      ]
+    ],
+    "Mobile": [
+      [
+        "PLMS",
+        "a privacy-first, offline-first personal life manager",
+        "Flutter"
+      ],
+      [
+        "Spazigo Delivery",
+        "multi-user delivery app with driver and client roles",
+        "Flutter · Node"
+      ]
+    ],
+    "Web": [
+      [
+        "V Novelties",
+        "vendor and supplier website, my first client project",
+        "HTML · CSS · JS"
+      ],
+      [
+        "Pungudutivu Memory",
+        "a community memory map, built in phases",
+        "Next.js · MongoDB"
+      ],
+      [
+        "Explore TN",
+        "temples, culture and food in Madurai, Ramanathapuram and Dindigul",
+        "React"
+      ],
+      [
+        "VIVUGAM '26",
+        "site for a state-level student carnival in Madurai",
+        "React"
+      ],
+      [
+        "Animated Web Creations",
+        "creative web animations",
+        "React"
+      ],
+      [
+        "Movicloud Labs site",
+        "company website",
+        "React"
+      ],
+      [
+        "Timetable Generator",
+        "builds class timetables",
+        "Python · JS"
+      ]
+    ]
+  },
+  "links": {
+    "linkedin": "",
+    "site": "",
+    "email": ""
+  }
+}
